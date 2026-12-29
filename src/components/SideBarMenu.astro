@@ -16,8 +16,8 @@ const mainLinks = [
 ];
 
 const labLinks = [
-  { id: "playground", href: "/playground", label: "Playground" },
-  { id: "videos", href: "/videos", label: "Drone & Aerial" },
+  { id: "playground", href: "/playground", label: "Playground", external: false },
+  { id: "videos", href: "https://aerial.osobol.com", label: "Drone & Aerial", external: true },
 ];
 ---
 
@@ -46,17 +46,36 @@ const labLinks = [
     </li>
 
     {
-      labLinks.map(({ id, href, label }) => {
+      labLinks.map(({ id, href, label, external }) => {
         const isActive = sideBarActiveItemID === id;
         return (
           <li>
             <a
-              class:list={["py-3 text-base", { [activeClass]: isActive }]}
+              class:list={["py-3 text-base flex items-center justify-between", { [activeClass]: isActive }]}
               id={id}
               href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
               aria-current={isActive ? "page" : undefined}
             >
-              {label}
+              <span>{label}</span>
+              {external && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-4 h-4 opacity-70"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14 5h5v5M10 14L19 5M19 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h4"
+                  />
+                </svg>
+              )}
             </a>
           </li>
         );
