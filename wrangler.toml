@@ -1,5 +1,17 @@
 name = "personal-site"
+main = "src/worker.ts"
 compatibility_date = "2025-11-01"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+
+# Cloudflare Email Service binding (same setup as aerial.osobol.com)
+[[send_email]]
+name = "SEND_EMAIL"
+remote = true
+
+[vars]
+# On Workers Free, CONTACT_TO_EMAIL must be a verified destination address in your Cloudflare account.
+CONTACT_TO_EMAIL = "olekssobol@gmail.com"
+CONTACT_FROM_EMAIL = "oleks@osobol.com"
