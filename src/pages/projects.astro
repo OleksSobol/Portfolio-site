@@ -14,7 +14,11 @@ const categories = [
 const allTechTags = Array.from(new Set(projects.flatMap((p) => p.techTags)));
 ---
 
-<BaseLayout title="Projects" sideBarActiveItemID="projects">
+<BaseLayout
+  title="Projects & Case Studies | Oleksandr Sobol"
+  description="Explore web applications, mobile apps, bots, and backend automation projects built by Oleksandr Sobol."
+  sideBarActiveItemID="projects"
+>
   <h1 class="text-3xl w-full font-bold mb-5">Projects & Case Studies</h1>
 
   <div role="tablist" aria-label="Filter projects by category" class="tabs tabs-box mb-3 flex-wrap gap-1">

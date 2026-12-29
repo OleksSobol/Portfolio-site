@@ -13,9 +13,13 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Blog" sideBarActiveItemID="blog">
+<BaseLayout
+  title="Blog — Software, Automation & Networking | Oleksandr Sobol"
+  description="Articles by Oleksandr Sobol on full-stack development, Python, AI agents, network engineering, and practical technology."
+  sideBarActiveItemID="blog"
+>
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Blog</div>
+    <h1 class="text-3xl w-full font-bold">Blog</h1>
   </div>
 
   {
