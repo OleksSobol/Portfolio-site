@@ -118,11 +118,11 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   }
 
   const toEmail = env.CONTACT_TO_EMAIL || "olekssobol@gmail.com";
-  const fromEmail = env.CONTACT_FROM_EMAIL || "oleks@osobol.com";
+  const fromEmail = env.CONTACT_FROM_EMAIL || "contact@osobol.com";
 
   if (!env.SEND_EMAIL) {
     return json(
-      { error: "Email sending is not configured yet. Please email oleks@osobol.com directly." },
+      { error: "Email sending is not configured yet. Please email contact@osobol.com directly." },
       503
     );
   }
@@ -150,7 +150,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   } catch (err) {
     console.error("Failed to send inquiry email:", err);
     return json(
-      { error: "Unable to send your message right now. Please email oleks@osobol.com." },
+      { error: "Unable to send your message right now. Please email contact@osobol.com." },
       500
     );
   }
