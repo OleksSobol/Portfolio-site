@@ -1,19 +1,117 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const introText =
+  "I build practical, reliable software that solves real business problems. Coming from a background in network engineering and physical infrastructure, I know what happens when systems fail — so I write fast, resilient web platforms and server-side automation you can depend on.";
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-  <section class="pb-12 mt-5" aria-labelledby="hero-heading">
-    <h1 id="hero-heading" class="text-5xl font-bold">Oleksandr Sobol</h1>
-    <p class="text-3xl py-3 font-bold">Full-Stack Developer</p>
-    <p class="py-2 text-lg">
-      I specialize in building practical, reliable software that solves actual business problems. Coming from a background in network engineering and physical infrastructure, I know what happens when systems fail—so I write code that doesn't. From server-side automation to full-stack web platforms, I build fast, resilient solutions that users can depend on.
+  <section
+    class="min-h-[65vh] flex flex-col justify-center py-8"
+    aria-labelledby="hero-heading"
+  >
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
+      Full-Stack Developer
     </p>
-    <div class="mt-8">
+    <h1 id="hero-heading" class="text-5xl md:text-6xl font-bold tracking-tight leading-tight">
+      Oleksandr Sobol
+    </h1>
+    <p
+      class="mt-5 text-lg leading-relaxed text-base-content/80 typed-wrapper"
+      data-typed-text={introText}
+    >
+      <span class="typed-ghost" aria-hidden="true">{introText}</span>
+      <span class="typed-live">{introText}</span>
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
       <a class="btn btn-primary" href="/contact">Let's Talk</a>
-      <a href="/services" class="btn btn-outline ml-5">
-        Services
-      </a>
+      <a class="btn btn-outline" href="/services">Services</a>
     </div>
+
+    <p class="mt-10 pt-6 border-t border-base-300 text-sm text-base-content/60">
+      Yakima, WA · Web Platforms &amp; Automation · Network Engineering Background
+    </p>
   </section>
 </BaseLayout>
+
+<style>
+  .typed-wrapper {
+    position: relative;
+  }
+
+  .typed-ghost {
+    display: block;
+    visibility: hidden;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .typed-live {
+    position: absolute;
+    inset: 0;
+  }
+
+  .typed-live.is-typing::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background-color: currentColor;
+    animation: typed-blink 0.8s step-end infinite;
+  }
+
+  @keyframes typed-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  let activeTimer: number | undefined;
+
+  const runTypewriter = () => {
+    const wrapper = document.querySelector<HTMLElement>("[data-typed-text]");
+    const live = wrapper?.querySelector<HTMLElement>(".typed-live");
+    if (!wrapper || !live) return;
+
+    if (activeTimer) {
+      window.clearTimeout(activeTimer);
+      activeTimer = undefined;
+    }
+
+    const fullText = wrapper.dataset.typedText || "";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadyPlayed = sessionStorage.getItem("home-typed-played") === "1";
+
+    if (reducedMotion || alreadyPlayed) {
+      live.textContent = fullText;
+      live.classList.remove("is-typing");
+      return;
+    }
+
+    sessionStorage.setItem("home-typed-played", "1");
+    live.textContent = "";
+    live.classList.add("is-typing");
+
+    let i = 0;
+    const step = () => {
+      i += 1;
+      live.textContent = fullText.slice(0, i);
+      if (i < fullText.length) {
+        const ch = fullText[i - 1];
+        const delay = ch === "." ? 220 : ch === "," || ch === "—" ? 120 : 18;
+        activeTimer = window.setTimeout(step, delay);
+      } else {
+        window.setTimeout(() => live.classList.remove("is-typing"), 1200);
+      }
+    };
+
+    activeTimer = window.setTimeout(step, 200);
+  };
+
+  document.addEventListener("astro:page-load", runTypewriter);
+</script>
