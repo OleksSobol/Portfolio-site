@@ -1,8 +1,7 @@
 ---
 title: "We're looking for people to review products online. - Modern Scam"
-description: "We're looking for people to review products online. - Modern Scam"
+description: "A breakdown of fake remote product review and app-testing job offers on Telegram, with real screenshots showing how the scam works and how to spot it."
 pubDate: "Sep 16 2025"
-heroImage: "/assets/images/blog_placeholder.png"
 ---
 
 Online scams are becoming more sophisticated, and one of the most common schemes today involves **fake job offers for product reviews or app testing**. These scams promise quick, easy money for simple online tasks, but in reality, they’re designed to steal your time, personal information, or even your money.  

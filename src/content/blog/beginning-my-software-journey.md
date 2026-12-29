@@ -1,8 +1,7 @@
 ---
 title: "From Network Engineer to Software Engineer: My Journey Back to Code"
-description: "From Network Engineer to Software Engineer: My Journey Back to Code"
+description: "Why six weeks backpacking the Continental Divide Trail pushed me to transition from enterprise network engineering into full-time software development."
 pubDate: "Sep 08 2025"
-heroImage: "/assets/images/blog_placeholder.png"
 ---
 
 I just got back from six weeks of backpacking trip on the **Continental Divide Trail (CDT)**.  

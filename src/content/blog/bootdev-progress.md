@@ -1,8 +1,7 @@
 ---
 title: "My Boot.dev Journey: From Python Basics to Building AI Agents"
-description: "My Boot.dev Journey: From Python Basics to Building AI Agents"
+description: "A progress log of my backend engineering path on Boot.dev — from Python fundamentals, OOP, Linux, and Git to functional programming and AI agents."
 pubDate: "Aug 27 2025"
-heroImage: "/assets/images/blog_placeholder.png"
 ---
 
 Since joining [Boot.dev](https://www.boot.dev/u/skelo) on July 23, 2025, I've made significant strides in my backend development skills. Here's a snapshot of my progress:
