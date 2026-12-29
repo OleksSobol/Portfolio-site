@@ -1,63 +1,231 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const packages = [
+  {
+    name: "Quick Automation",
+    price: "$300",
+    unit: "starting at · 1–5 days",
+    summary: "Eliminate one repetitive manual task quickly and cleanly.",
+    features: [
+      "Scheduled scripts, alerts & report syncs",
+      "CSV / spreadsheet cleanup & formatting",
+      "Telegram, Slack, or email bots",
+      "Simple handoff & run instructions",
+    ],
+  },
+  {
+    name: "AI & API Automation",
+    price: "$1,200",
+    unit: "starting at · 1–2 weeks",
+    badge: "Most Popular",
+    summary: "Connect your tools and add practical AI workflows that save hours every week.",
+    features: [
+      "CRM, billing, ISP/telecom & webhook APIs",
+      "AI document/email sorting & summaries",
+      "Error handling, logging & retries",
+      "Tested end-to-end with documentation",
+    ],
+  },
+  {
+    name: "Custom Tool / Website",
+    price: "$2,500",
+    unit: "starting at · 2–4+ weeks",
+    summary: "Internal dashboards, admin panels, or fast business sites built for your workflow.",
+    features: [
+      "Tailored to how your team works",
+      "Fast, responsive modern stack",
+      "Clean deployment & handoff",
+      "Source code & docs included",
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "Who owns the code after the project is done?",
+    a: "You do — 100%. Once final payment is complete, you receive full ownership of the source code, repository access, and setup documentation.",
+  },
+  {
+    q: "How does payment work?",
+    a: "After a free 20-minute discovery call, you get a flat written quote. Smaller projects ($300–$500) are typically billed on completion; larger builds are split 50% to start and 50% on delivery.",
+  },
+  {
+    q: "Who pays for AI API credits, hosting, or third-party tools?",
+    a: "Those accounts stay in your name and are billed directly to you (usually free tier or $10–$50/mo for small business workloads) so you are never locked in.",
+  },
+  {
+    q: "What if I just need a small fix or ongoing tweaks?",
+    a: "No need for a full package. Small fixes and consulting run $100/hr, and optional monthly maintenance/monitoring starts at $250/mo.",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Software Automation, AI Workflows, API Integration & Custom Web Development",
+  provider: {
+    "@type": "Person",
+    name: "Oleksandr Sobol",
+    url: "https://osobol.com",
+  },
+  areaServed: "United States",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services & Pricing",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Quick Automation",
+        priceCurrency: "USD",
+        price: "300",
+        description: "Starting price for one repetitive manual task, script, alert, or bot (1–5 days).",
+      },
+      {
+        "@type": "Offer",
+        name: "AI & API Automation",
+        priceCurrency: "USD",
+        price: "1200",
+        description: "Starting price for connecting tools and adding AI workflows with error handling (1–2 weeks).",
+      },
+      {
+        "@type": "Offer",
+        name: "Custom Tool / Website",
+        priceCurrency: "USD",
+        price: "2500",
+        description: "Starting price for custom internal dashboards, admin panels, or business websites (2–4+ weeks).",
+      },
+      {
+        "@type": "Offer",
+        name: "Hourly Consulting & Small Fixes",
+        priceCurrency: "USD",
+        price: "100",
+        description: "Hourly rate for small fixes, troubleshooting, and consulting.",
+      },
+      {
+        "@type": "Offer",
+        name: "Monthly Care & Monitoring",
+        priceCurrency: "USD",
+        price: "250",
+        description: "Starting monthly retainer for monitoring, minor tweaks, and priority support.",
+      },
+    ],
+  },
+};
 ---
 
-<BaseLayout title="Services" sideBarActiveItemID="services">
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Services</div>
-  </div>
-
-  <div class="mb-10 text-left">
-    <h2 class="text-2xl font-bold mb-4">What I Build</h2>
-    <p class="mb-6 text-lg">
-      I help teams escape "copy-paste" hell. If you're spending hours each week on manual data entry or fighting systems that won't talk to each other, I can build a custom solution to do the work for you—in seconds.
+<BaseLayout title="Services & Pricing" sideBarActiveItemID="services">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="mb-10">
+    <h1 class="text-3xl font-bold mb-2">Services &amp; Pricing</h1>
+    <p class="text-lg text-base-content/80">
+      Simple starting prices to help you pick the right fit. Every project starts with a free
+      20-minute call and a clear flat quote before any work begins.
+    </p>
+    <p class="text-sm text-base-content/65 mt-2">
+      You own 100% of the code · Flat quote approved before work starts · Network engineering background
     </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-      <div class="card bg-base-200 shadow-xl">
-        <div class="card-body">
-          <h3 class="card-title text-xl text-primary">⚡ Automations</h3>
-          <p class="mt-2 text-sm">Turn multi-step manual tasks into one-click operations, saving you hours every week.</p>
-        </div>
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+      {
+        packages.map((pkg) => (
+          <a
+            href={`/contact?service=${encodeURIComponent(pkg.name)}`}
+            class:list={[
+              "card bg-base-200 shadow-lg flex flex-col cursor-pointer transition-all duration-150 hover:-translate-y-1 hover:border-primary hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              pkg.badge ? "border-2 border-primary" : "border border-base-300",
+            ]}
+          >
+            <div class="card-body flex flex-col p-5">
+              <div class="min-h-[1.75rem] flex items-center justify-between gap-2">
+                <h2 class="card-title text-lg leading-snug m-0">{pkg.name}</h2>
+              </div>
 
-      <div class="card bg-base-200 shadow-xl">
-        <div class="card-body">
-          <h3 class="card-title text-xl text-secondary">🔗 Integrations</h3>
-          <p class="mt-2 text-sm">Connect your tools. I build API layers that make your different software platforms finally talk to each other.</p>
-        </div>
-      </div>
+              {pkg.badge && (
+                <div class="mt-1">
+                  <span class="badge badge-primary inline-flex items-center justify-center whitespace-nowrap leading-none">
+                    {pkg.badge}
+                  </span>
+                </div>
+              )}
 
-      <div class="card bg-base-200 shadow-xl">
-        <div class="card-body">
-          <h3 class="card-title text-xl text-accent">💻 Internal Tools</h3>
-          <p class="mt-2 text-sm">Custom admin panels and dashboards built specifically for how <i>your</i> business actually works.</p>
-        </div>
-      </div>
+              <div class="mt-3">
+                <span class="text-3xl font-extrabold tracking-tight">{pkg.price}</span>
+                <p class="text-xs uppercase tracking-wide text-base-content/60 mt-1">
+                  {pkg.unit}
+                </p>
+              </div>
+
+              <p class="text-sm text-base-content/80 mt-2">{pkg.summary}</p>
+
+              <ul class="mt-3 space-y-1.5 text-sm text-base-content/85 flex-1">
+                {pkg.features.map((feature) => (
+                  <li class="flex gap-2">
+                    <span class="text-primary font-bold shrink-0">✓</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="card-actions mt-5">
+                <span
+                  class:list={["btn btn-sm w-full", pkg.badge ? "btn-primary" : "btn-outline"]}
+                >
+                  Get a Quote
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
     </div>
-  </div>
 
-  <div class="mb-10">
+    <p class="mt-5 text-sm text-base-content/70 text-center">
+      <strong>Free 20-min call</strong> · Small fixes: <strong>$100/hr</strong> · Optional
+      maintenance: <strong>from $250/mo</strong>
+      <span class="block text-xs text-base-content/55 mt-1">
+        Third-party tool subscriptions, hosting, and AI API credits are billed directly to the client.
+      </span>
+    </p>
+  </section>
+
+  <section class="mb-10">
     <h2 class="text-2xl font-bold mb-4">How I Work</h2>
     <ul class="steps steps-vertical lg:steps-horizontal w-full">
       <li class="step step-primary">Discovery (Free)</li>
-      <li class="step step-primary">Assessment</li>
+      <li class="step step-primary">Flat Quote</li>
       <li class="step step-primary">Build</li>
-      <li class="step step-primary">Deploy & Support</li>
+      <li class="step step-primary">Deploy &amp; Support</li>
     </ul>
-  </div>
+  </section>
 
-  <div class="mb-10">
+  <section class="mb-10">
     <h2 class="text-2xl font-bold mb-4">Who This Is For</h2>
-    <ul class="list-disc mx-6 grid gap-2">
+    <ul class="list-disc mx-6 grid gap-2 text-base-content/85">
       <li><strong>ISPs and telecoms</strong> with manual provisioning workflows</li>
       <li><strong>Operations teams</strong> spending 10+ hours/week on repetitive tasks</li>
-      <li><strong>Small companies</strong> that need internal tools but not a full dev team</li>
+      <li><strong>Small companies</strong> that need internal tools or AI without a full dev team</li>
       <li><strong>Agencies</strong> that need backend automation for client projects</li>
     </ul>
-  </div>
+  </section>
 
-  <div class="flex justify-center gap-4 mt-8">
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold mb-4">Common Questions</h2>
+    <div class="grid gap-3">
+      {
+        faqs.map((item) => (
+          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
+            <summary class="collapse-title font-semibold text-base">{item.q}</summary>
+            <div class="collapse-content text-sm text-base-content/80">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="flex flex-wrap justify-center gap-4 mt-8">
     <a href="/contact" class="btn btn-primary">Let's Discuss Your Workflow</a>
     <a href="/projects" class="btn btn-outline">See Past Work</a>
   </div>

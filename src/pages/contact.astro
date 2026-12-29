@@ -74,3 +74,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const prefillService = () => {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+    if (!service) return;
+
+    const select = document.querySelector<HTMLSelectElement>('select[name="type"]');
+    if (select) select.value = "automation";
+
+    const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (textarea && !textarea.value.trim()) {
+      textarea.value = `Interested in: ${service}\n\n`;
+      textarea.focus();
+      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    }
+  };
+
+  document.addEventListener("astro:page-load", prefillService);
+</script>
